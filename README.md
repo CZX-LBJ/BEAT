@@ -11,11 +11,13 @@ python -m pip install numpy==1.26.4 onnxruntime==1.20.1
 python predict.py
 ```
 
-Tested with Python 3.12 on CPU. After installation the example runs offline. The six cases in `examples.json` come from synthetic signals. Each `expected` value is a reference model prediction used to check inference within 0.00002 Borg units. The examples contain no participant data. They do not measure prediction accuracy.
+Tested with Python 3.12 on CPU. After installation the example runs offline. The six cases come from distinct participants in this model's same-participant test split. Their ten-second windows do not overlap training windows. Compare the printed estimates in order with the recorded Borg ratings in `true_borg`. These six examples illustrate usage only.
+
+The examples are adapted from [WSD4FEDSRM](https://doi.org/10.5281/zenodo.8415066) by M. N. Yasar, M. Sica, B. O'Flynn, S. Tedesco and M. Menolotto (2023), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We converted the EMG signals to band ratios, retained elapsed time and observed ratings, and omitted participant identifiers. See the [dataset paper](https://doi.org/10.1038/s41597-024-03254-8).
 
 ## Test another window
 
-Run `python predict.py windows.json` with a JSON array following the examples. Each object needs two fields. Omit `expected` for new inputs.
+Run `python predict.py windows.json` with a JSON array following the examples. Each object needs two fields. The `true_borg` rating is optional and is never used as input.
 
 - `seconds` is the time from task onset to the end of the ten-second window, at least 10 seconds.
 - `ratios` has shape `[10, 6, 4]`. Supply ten consecutive one-second frames in chronological order. Within each frame, use anterior deltoid, infraspinatus, latissimus dorsi, pectoralis major, posterior deltoid and upper trapezius, in that order.
